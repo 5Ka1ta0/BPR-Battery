@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /BPR-Battery/compliance/bpr-ops-7k4m9q.html
+Disallow: /BPR-Battery/compliance/admin.html
+Disallow: /BPR-Battery/compliance/js/admin.js
+Allow: /

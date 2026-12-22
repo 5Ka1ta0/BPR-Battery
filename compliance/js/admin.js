@@ -271,7 +271,7 @@
 
   /* ---------- 分享 ---------- */
   function buildShareUrl(record) {
-    const base = location.origin + location.pathname.replace(/admin\.html$/, "index.html");
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "index.html");
     return base + "?d=" + S.encodeRecord(record);
   }
   function openView(url) { window.open(url, "_blank", "noopener"); }
@@ -289,7 +289,7 @@
   /* ---------- 产品目录链接 ---------- */
   let currentCatalogUrl = "";
   function buildCatalogUrl() {
-    const base = location.origin + location.pathname.replace(/admin\.html$/, "index.html");
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "index.html");
     return base + "?catalog=" + S.encodeCatalog(getProducts());
   }
   function openCatalog() {
