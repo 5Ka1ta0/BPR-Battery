@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh" class="notranslate" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BPR BATTERY · 电池合规信息</title>
+    <meta name="description" content="Battery product compliance information" />
+    <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="notranslate" translate="no">
+    <div class="page-shell notranslate" translate="no">
+      <header class="topbar">
+        <span class="brand-badge">BPR BATTERY</span>
+        <div class="language-select-wrap">
+          <span id="languageLabel" class="visually-hidden">Choose language</span>
+          <button id="languageToggle" class="language-toggle" type="button" aria-label="Choose language" aria-haspopup="listbox" aria-controls="languageSelect" aria-expanded="false">
+            <span class="language-flag">🇨🇳</span><span class="language-name">中文</span><span class="language-caret" aria-hidden="true">⌄</span>
+          </button>
+          <div id="languageSelect" class="language-menu" role="listbox"></div>
+        </div>
+      </header>
+
+      <!-- 公司首页 -->
+      <main id="companyHome" class="company-home notranslate" translate="no">
+        <section class="content-card home-portal" aria-label="Company">
+          <img class="home-logo" src="assets/brand/bpr-logo.png" alt="Company Logo" width="320" height="163" />
+          <p class="home-description" data-home-i18n="heroDescription">产品与咨询,请访问我们的官方网站。</p>
+          <div class="home-site-links">
+            <a class="home-site-link" href="https://5ka1ta0.github.io/BPR-Battery/" target="_blank" rel="noopener noreferrer">
+              <span class="home-site-heading"><strong>BPR BATTERY</strong><span aria-hidden="true">↗</span></span>
+              <span class="home-site-domain">5ka1ta0.github.io/BPR-Battery/</span>
+            </a>
+            <a class="home-site-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none">
+              <span class="home-site-heading"><strong></strong><span aria-hidden="true">↗</span></span>
+              <span class="home-site-domain"></span>
+            </a>
+          </div>
+          <p style="margin-top:22px;text-align:center">
+            <a href="admin.html" style="display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#6274de,#8d86e8);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(98,116,222,.3)">⚙ 管理后台</a>
+          </p>
+        </section>
+        <p class="home-company-name"></p>
+      </main>
+
+      <!-- 产品详情页 -->
+      <main id="productPage" class="page-content notranslate" translate="no" hidden>
+        <section class="hero-card">
+          <h1 id="productCode"></h1>
+          <p id="pageTitle" class="hero-subtitle"></p>
+        </section>
+
+        <section class="content-card manufacturer-card">
+          <div class="section-head"><h2 id="manufacturerLabel">制造商</h2></div>
+          <div class="manufacturer-info">
+            <h3 id="manufacturerName"></h3>
+            <p id="manufacturerAddress"></p>
+            <p id="contactLine" class="contact-lines"></p>
+            <p id="contactPersonLine" hidden></p>
+            <p><span id="emailLabel">Email</span>: <a id="manufacturerEmail" href="#"></a></p>
+            <p><span id="websiteLabel">官网</span>: <a id="manufacturerWebsite" href="#" target="_blank" rel="noreferrer"></a></p>
+          </div>
+        </section>
+
+        <section id="importerCard" class="content-card importer-card" hidden>
+          <div class="section-head"><h2 id="importerLabel">Importer</h2></div>
+          <div class="manufacturer-info importer-info">
+            <h3 id="importerName"></h3>
+            <p><span id="importerAddressLabel">Address</span>: <span id="importerAddress"></span></p>
+            <p><span id="importerEmailLabel">Email</span>: <a id="importerEmail"></a></p>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <div class="section-head"><h2 id="basicInfoLabel">基本信息</h2></div>
+          <div id="basicInfoGrid" class="info-grid"></div>
+        </section>
+
+        <section id="manufacturingInfoCard" class="content-card" hidden>
+          <div class="section-head"><h2 id="manufacturingInfoLabel">制造信息</h2></div>
+          <div id="manufacturingInfoGrid" class="info-grid"></div>
+        </section>
+
+        <section class="content-card">
+          <div class="section-head"><h2 id="operatingLabel">运行参数</h2></div>
+          <div id="parameterGrid" class="parameter-grid"></div>
+        </section>
+
+        <section id="hazardContentCard" class="content-card hazard-content-card"></section>
+
+        <section id="customerDocCard" class="content-card customer-doc-card" hidden>
+          <div class="section-head"><h2 id="customerDocLabel">法规文件</h2></div>
+          <div id="customerDocList" class="customer-doc-list"></div>
+        </section>
+
+        <section class="content-card certification-card">
+          <div class="section-head"><h2 id="certificationsLabel">认证标识</h2></div>
+          <div id="certificationRow" class="certification-row"></div>
+          <p id="footerText" class="footer-note"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/i18n-data.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
