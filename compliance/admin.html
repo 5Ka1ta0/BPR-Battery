@@ -42,6 +42,7 @@
         <h2 style="margin:0">📋 产品列表 <span id="countBadge" style="color:var(--a-muted);font-weight:400"></span></h2>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <input class="search" id="searchInput" placeholder="搜索型号 / 短码 / 批次号…" />
+          <button class="btn" id="genCatalogBtn" style="background:#148f97;color:#fff">📑 生成产品目录链接</button>
           <button class="btn primary" id="addBtn">＋ 新建产品</button>
         </div>
       </div>
@@ -166,6 +167,21 @@
     <div style="display:flex;gap:8px;justify-content:center">
       <button class="btn" id="openView">在新窗口打开预览</button>
     </div>
+  </div>
+</div>
+
+<!-- 产品目录链接弹窗 -->
+<div class="modal-mask" id="catalogMask">
+  <div class="modal">
+    <button class="btn sm close" id="catalogClose">✕</button>
+    <h2>📑 产品目录链接</h2>
+    <p style="color:var(--a-muted);line-height:1.6">链接内含所有产品的目录数据。发给客户后,客户打开即可看到产品列表,点击产品查看合规详情,无需服务器、无需登录。</p>
+    <div class="link-box"><input id="catalogUrl" readonly /><button class="btn primary" id="copyCatalogUrl">复制</button></div>
+    <div class="qr-wrap"><div id="catalogQr"></div><div style="color:var(--a-muted);font-size:12px;margin-top:8px">扫码查看目录</div></div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" id="openCatalogView">在新窗口打开预览</button>
+    </div>
+    <p id="catalogTip" style="color:var(--a-muted);font-size:12px;text-align:center;margin-top:10px"></p>
   </div>
 </div>
 

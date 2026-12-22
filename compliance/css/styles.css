@@ -1087,3 +1087,43 @@ html[data-page="company"] button:focus-visible {
   html[data-page="company"] .language-select-wrap { max-width: 132px; }
   html[data-page="company"] .language-toggle { padding: 9px 10px; font-size: 12px; }
 }
+
+/* ============================================================
+ * 产品目录查询页
+ * ============================================================ */
+.catalog-hero { text-align: center; padding: 30px 22px; }
+.catalog-hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .02em; }
+.catalog-hero .hero-subtitle { margin: 0; opacity: .85; font-size: 14px; }
+
+.catalog-search {
+  width: 100%; box-sizing: border-box; padding: 13px 16px; margin-bottom: 18px;
+  border: 1px solid rgba(120,140,180,.35); border-radius: 12px;
+  font-size: 15px; background: rgba(255,255,255,.75); color: #1d2b45;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.catalog-search:focus { border-color: #6274de; box-shadow: 0 0 0 3px rgba(98,116,222,.18); }
+
+.catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.catalog-card {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 18px; border-radius: 14px; text-decoration: none;
+  background: linear-gradient(145deg, #fff, #f4f6fc);
+  border: 1px solid rgba(120,140,180,.22);
+  box-shadow: 0 6px 18px rgba(40,60,120,.08);
+  color: #1d2b45; transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.catalog-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(40,60,120,.16); border-color: #6274de; }
+.catalog-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.catalog-code { font-size: 18px; font-weight: 800; color: #3a4a8c; letter-spacing: .02em; }
+.catalog-model { font-size: 13px; color: #7a88a8; font-weight: 600; }
+.catalog-card-specs { display: flex; flex-wrap: wrap; gap: 6px; }
+.catalog-chip {
+  display: inline-block; padding: 4px 9px; border-radius: 8px; font-size: 12px;
+  background: rgba(98,116,222,.1); color: #4858a8; font-weight: 600;
+}
+.catalog-card-certs { font-size: 12px; color: #6b7a99; line-height: 1.5; }
+.catalog-card-cta { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: #6274de; text-align: right; }
+.catalog-empty { text-align: center; color: #7a88a8; padding: 40px 16px; font-size: 14px; line-height: 1.7; }

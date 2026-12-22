@@ -286,6 +286,27 @@
     $("shareMask").classList.add("show");
   }
 
+  /* ---------- 产品目录链接 ---------- */
+  let currentCatalogUrl = "";
+  function buildCatalogUrl() {
+    const base = location.origin + location.pathname.replace(/admin\.html$/, "index.html");
+    return base + "?catalog=" + S.encodeCatalog(getProducts());
+  }
+  function openCatalog() {
+    const list = getProducts();
+    $("catalogTip").textContent = list.length
+      ? "当前目录含 " + list.length + " 个产品。每次新增/修改产品后请重新生成并发送新链接。"
+      : "当前还没有产品,请先在后台添加产品。";
+    currentCatalogUrl = buildCatalogUrl();
+    $("catalogUrl").value = currentCatalogUrl;
+    const qr = $("catalogQr");
+    qr.innerHTML = "";
+    try {
+      new QRCode(qr, { text: currentCatalogUrl, width: 200, height: 200, colorDark: "#1e2b53", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    } catch (e) { qr.innerHTML = '<span style="color:var(--a-muted)">二维码生成失败</span>'; }
+    $("catalogMask").classList.add("show");
+  }
+
   /* ---------- 设置 ---------- */
   function openSettings() {
     const s = getSettings();
@@ -367,6 +388,14 @@
     };
     $("openView").onclick = () => openView(currentShareUrl);
 
+    $("genCatalogBtn").onclick = openCatalog;
+    $("catalogClose").onclick = () => $("catalogMask").classList.remove("show");
+    $("copyCatalogUrl").onclick = async () => {
+      try { await navigator.clipboard.writeText(currentCatalogUrl); toast("目录链接已复制"); }
+      catch (e) { $("catalogUrl").select(); document.execCommand("copy"); toast("目录链接已复制"); }
+    };
+    $("openCatalogView").onclick = () => openView(currentCatalogUrl);
+
     $("navSettings").onclick = openSettings;
     $("settingsClose").onclick = () => $("settingsMask").classList.remove("show");
     $("settingsCancel").onclick = () => $("settingsMask").classList.remove("show");
@@ -377,7 +406,7 @@
     $("importFile").onchange = e => { if (e.target.files[0]) importAll(e.target.files[0]); e.target.value = ""; };
 
     // 点击遮罩关闭
-    ["editMask","shareMask","settingsMask"].forEach(id => {
+    ["editMask","shareMask","settingsMask","catalogMask"].forEach(id => {
       $(id).onclick = e => { if (e.target.id === id) $(id).classList.remove("show"); };
     });
   }

@@ -185,6 +185,15 @@
     return JSON.parse(base64urlToUtf8(encoded));
   }
 
+  // 目录:多个产品打包编码 / 解码
+  function encodeCatalog(list) {
+    return utf8ToBase64url(JSON.stringify(list));
+  }
+  function decodeCatalog(encoded) {
+    const arr = JSON.parse(base64urlToUtf8(encoded));
+    return Array.isArray(arr) ? arr : [];
+  }
+
   /* ---------- 工具函数 ---------- */
   function escapeHtml(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
@@ -231,6 +240,6 @@
   root.Shared = {
     INFO_META, PARAMETER_META, CERT_ASSETS, VALUE_MAP_EN,
     DEFAULT_RECORD, DEFAULT_SETTINGS,
-    encodeRecord, decodeRecord, escapeHtml, generateShortCode, translateValue, detectLang
+    encodeRecord, decodeRecord, encodeCatalog, decodeCatalog, escapeHtml, generateShortCode, translateValue, detectLang
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

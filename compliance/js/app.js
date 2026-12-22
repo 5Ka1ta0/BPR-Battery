@@ -18,7 +18,9 @@
     lang: "zh",
     record: null,
     settings: null,
-    isHome: false
+    isHome: false,
+    isDetail: false,
+    isCatalog: false
   };
 
   /* ---------- 翻译辅助 ---------- */
@@ -64,13 +66,21 @@
     return JSON.parse(JSON.stringify(S.DEFAULT_RECORD));
   }
 
-  /* ---------- 判断首页/产品页 ---------- */
+  /* ---------- 判断模式:目录列表 / 产品详情 ---------- */
   function decideMode() {
     const params = new URLSearchParams(location.search);
-    const path = location.pathname.replace(/^\/+|\/+$/g, "");
-    const isRoot = !path || path === "index.html";
-    // 首页: 根路径且没有任何数据参数
-    state.isHome = isRoot && !params.get("d") && !params.get("id") && !params.get("shortCode");
+    // 有明确产品数据参数 → 详情页;否则 → 目录列表页
+    // 支持四种入口: ?d=编码数据 / ?id=短码 / ?shortCode=短码 / 路径短码
+    let hasProduct = !!(params.get("d") || params.get("id") || params.get("shortCode"));
+    if (!hasProduct) {
+      const pathCode = location.pathname.replace(/^\/+|\/+$/g, "").split("/").pop();
+      if (/^[A-Za-z0-9]{6,14}$/.test(pathCode) && getProducts().some(p => p.shortCode === pathCode)) {
+        hasProduct = true;
+      }
+    }
+    state.isDetail = hasProduct;
+    state.isCatalog = !hasProduct;
+    state.isHome = state.isCatalog;
   }
 
   /* ---------- 语言选择下拉 ---------- */
@@ -134,10 +144,91 @@
     if (logo) logo.src = s.logo || "assets/brand/bpr-logo.png";
   }
 
+  /* ---------- 渲染:产品目录列表(查询页) ---------- */
+  function renderCatalog() {
+    const s = state.settings;
+    document.title = (s.brand || "BATTERY") + " · 产品合规查询";
+    document.getElementById("companyHome").hidden = true;
+    document.getElementById("productPage").hidden = true;
+    document.querySelector(".brand-badge").textContent = s.brand || "BATTERY";
+
+    const catalogEl = document.getElementById("catalogPage");
+    catalogEl.hidden = false;
+
+    // 数据优先级:?catalog= 编码的产品数组 > 本地产品库
+    let products = [];
+    const params = new URLSearchParams(location.search);
+    const encoded = params.get("catalog");
+    if (encoded) {
+      try { products = S.decodeCatalog(encoded) || []; }
+      catch (e) { console.warn("目录数据解码失败", e); products = []; }
+    } else {
+      products = getProducts();
+    }
+
+    // 标题与搜索占位
+    const isZh = state.lang === "zh" || state.lang === "zh-Hant";
+    document.getElementById("catalogTitle").textContent =
+      (t("catalogTitle") !== "catalogTitle" ? t("catalogTitle") : (isZh ? "产品合规查询" : "Product Compliance"));
+    document.getElementById("catalogSubtitle").textContent =
+      (t("catalogSubtitle") !== "catalogSubtitle" ? t("catalogSubtitle") : (isZh ? "选择产品查看合规信息" : "Select a product to view compliance information"));
+    document.getElementById("catalogSearch").placeholder =
+      (t("catalogSearch") !== "catalogSearch" ? t("catalogSearch") : (isZh ? "搜索型号 / 短码 / 容量…" : "Search model / code / capacity…"));
+
+    const grid = document.getElementById("catalogGrid");
+    const empty = document.getElementById("catalogEmpty");
+    const searchInput = document.getElementById("catalogSearch");
+
+    function paint(keyword) {
+      const kw = (keyword || "").trim().toLowerCase();
+      const list = products.filter(p => {
+        if (!kw) return true;
+        return [p.shortCode, p.model, p.batchNo, p.capacity, p.productType, p.chemistry]
+          .some(v => String(v || "").toLowerCase().includes(kw));
+      });
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.hidden = false;
+        empty.textContent = products.length
+          ? (isZh ? "没有匹配的产品" : "No matching products")
+          : (isZh ? "暂无产品数据,请在管理后台添加产品后生成目录链接。" : "No products yet. Add products in the admin panel and generate a catalog link.");
+        return;
+      }
+      empty.hidden = true;
+      grid.innerHTML = list.map((p, i) => {
+        const code = S.escapeHtml(p.shortCode || p.model || "-");
+        const model = S.escapeHtml(p.model || "");
+        const cap = S.escapeHtml(p.capacity || "");
+        const volt = S.escapeHtml(p.nominalVoltage || "");
+        const energy = S.escapeHtml(p.wattHours || "");
+        const certs = (p.certifications || []).slice(0, 4).join(" · ");
+        const shareData = S.encodeRecord(p);
+        const href = "index.html?d=" + encodeURIComponent(shareData);
+        return `<a class="catalog-card" href="${href}">
+          <div class="catalog-card-top">
+            <span class="catalog-code">${code}</span>
+            ${model ? `<span class="catalog-model">${model}</span>` : ""}
+          </div>
+          <div class="catalog-card-specs">
+            ${cap ? `<span class="catalog-chip">${S.escapeHtml(t("capacity") !== "capacity" ? t("capacity") : "容量")} ${cap}</span>` : ""}
+            ${volt ? `<span class="catalog-chip">${volt}</span>` : ""}
+            ${energy ? `<span class="catalog-chip">${energy}</span>` : ""}
+          </div>
+          ${certs ? `<div class="catalog-card-certs">${S.escapeHtml(certs)}</div>` : ""}
+          <span class="catalog-card-cta">${isZh ? "查看详情" : "View details"} →</span>
+        </a>`;
+      }).join("");
+    }
+
+    paint("");
+    searchInput.oninput = () => paint(searchInput.value);
+  }
+
   /* ---------- 渲染:产品详情页 ---------- */
   function renderProduct() {
     const r = state.record;
     document.getElementById("companyHome").hidden = true;
+    document.getElementById("catalogPage").hidden = true;
     document.getElementById("productPage").hidden = false;
     document.querySelector(".brand-badge").textContent = state.settings.brand || "BATTERY";
 
@@ -374,8 +465,8 @@
   function renderAll() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
     renderLangSelect();
-    if (state.isHome) renderHome();
-    else renderProduct();
+    if (state.isDetail) renderProduct();
+    else renderCatalog();
   }
 
   /* ---------- 启动 ---------- */
