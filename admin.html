@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 · 电池合规展示系统</title>
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- 登录页 -->
+<div id="loginView" class="login-wrap">
+  <div class="card login-card">
+    <h1>⚙ 管理后台</h1>
+    <p class="sub">电池合规信息展示系统</p>
+    <div class="field">
+      <label>访问密码</label>
+      <input type="password" id="loginPwd" placeholder="请输入管理密码" />
+    </div>
+    <button class="btn primary" style="width:100%" id="loginBtn">进入后台</button>
+    <div class="login-hint">首次使用请设置管理密码。数据保存在本机浏览器,请定期在「设置」中导出备份。</div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div id="mainView" style="display:none">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> 电池合规展示系统</div>
+    <div class="topbar-actions">
+      <button class="btn sm" id="navSettings">⚙ 站点设置</button>
+      <button class="btn sm" id="exportAll">⬇ 导出备份</button>
+      <button class="btn sm" id="importBtn">⬆ 导入</button>
+      <button class="btn sm danger" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- 产品列表 -->
+    <section class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">📋 产品列表 <span id="countBadge" style="color:var(--a-muted);font-weight:400"></span></h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input class="search" id="searchInput" placeholder="搜索型号 / 短码 / 批次号…" />
+          <button class="btn primary" id="addBtn">＋ 新建产品</button>
+        </div>
+      </div>
+      <table class="products">
+        <thead>
+          <tr><th>短码</th><th>型号</th><th>批次号</th><th>容量</th><th>认证</th><th style="width:280px">操作</th></tr>
+        </thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<!-- 产品编辑弹窗 -->
+<div class="modal-mask" id="editMask">
+  <div class="modal" style="max-width:900px">
+    <button class="btn sm close" id="editClose">✕ 关闭</button>
+    <h2 id="editTitle">编辑产品</h2>
+    <form id="editForm">
+      <div class="form-grid">
+        <div class="section-title">基本信息</div>
+        <div class="field"><label>短码 / 显示编号 *</label><input name="shortCode" required placeholder="如 26110003B" /><div class="hint">展示在页面顶部,务必唯一</div></div>
+        <div class="field"><label>型号 Model</label><input name="model" placeholder="如 802030" /></div>
+        <div class="field"><label>批次号 Batch No.</label><input name="batchNo" /></div>
+        <div class="field"><label>订单号 Order No.</label><input name="orderNo" /></div>
+        <div class="field"><label>产品类型 Product Type</label><input name="productType" placeholder="如 Li-ion Polymer Battery" /></div>
+        <div class="field"><label>电池类别 Battery Category</label><input name="batteryCategory" /></div>
+        <div class="field"><label>化学体系 Chemistry</label><input name="chemistry" placeholder="如 三元锂体系 (NCM523)" /></div>
+        <div class="field"><label>标称电压 Nominal Voltage</label><input name="nominalVoltage" placeholder="如 3.7V" /></div>
+        <div class="field"><label>容量 Capacity</label><input name="capacity" placeholder="如 420mAh" /></div>
+        <div class="field"><label>能量 Watt Hours</label><input name="wattHours" placeholder="如 1.56Wh" /></div>
+        <div class="field"><label>重量 Weight</label><input name="weight" placeholder="如 8.5g" /></div>
+
+        <div class="section-title">制造商信息</div>
+        <div class="field"><label>制造商(中文)</label><input name="manufacturer" /></div>
+        <div class="field"><label>制造商(英文)</label><input name="manufacturerEn" /></div>
+        <div class="field full"><label>地址(中文)</label><input name="address" /></div>
+        <div class="field full"><label>地址(英文)</label><input name="addressEn" /></div>
+        <div class="field"><label>邮箱 Email</label><input name="email" type="email" /></div>
+        <div class="field"><label>官网 Website</label><input name="website" /></div>
+        <div class="field"><label>电话 Tel</label><input name="phone" /></div>
+        <div class="field"><label>手机 Mobile</label><input name="mobile" /></div>
+        <div class="field"><label>联系人 Contact</label><input name="contactPerson" /></div>
+
+        <div class="section-title">制造信息</div>
+        <div class="field"><label>生产地 Production Location</label><input name="productionLocation" /></div>
+        <div class="field"><label>生产日期 Production Date</label><input name="productionDate" placeholder="如 20261102" /></div>
+
+        <div class="section-title">运行参数</div>
+        <div class="field"><label>标准充电电流</label><input name="standardChargeCurrent" /></div>
+        <div class="field"><label>标准放电电流</label><input name="standardDischargeCurrent" /></div>
+        <div class="field"><label>最大充电电流</label><input name="maxChargeCurrent" /></div>
+        <div class="field"><label>最大放电电流</label><input name="maxDischargeCurrent" /></div>
+        <div class="field"><label>充电温度范围</label><input name="chargeTempRange" /></div>
+        <div class="field"><label>放电温度范围</label><input name="dischargeTempRange" /></div>
+        <div class="field"><label>存储温度范围</label><input name="storageTempRange" /></div>
+        <div class="field"><label>限充电压</label><input name="limitedChargeVoltage" /></div>
+        <div class="field"><label>循环寿命 Cycle Life</label><input name="cycleLife" /></div>
+        <div class="field"><label>膨胀厚度 Swelling</label><input name="swellingThickness" /></div>
+
+        <div class="section-title">有害物质 Hg / Cd / Pb</div>
+        <div class="field full">
+          <div class="dyn-list" id="hazardousList"></div>
+          <button type="button" class="btn sm" style="margin-top:8px" id="addHazardous">＋ 添加一项</button>
+        </div>
+
+        <div class="section-title">含有物质(可选)</div>
+        <div class="field full">
+          <div class="dyn-list" id="containsList"></div>
+          <button type="button" class="btn sm" style="margin-top:8px" id="addContains">＋ 添加一项</button>
+        </div>
+
+        <div class="section-title">化学成分(关键原材料 &gt;0.1%)</div>
+        <div class="field full">
+          <div class="dyn-list" id="compositionList"></div>
+          <button type="button" class="btn sm" style="margin-top:8px" id="addComposition">＋ 添加成分</button>
+        </div>
+
+        <div class="section-title">认证标识</div>
+        <div class="field full">
+          <div class="chips" id="certChips"></div>
+        </div>
+
+        <div class="section-title">灭火介质</div>
+        <div class="field full">
+          <div class="chips" id="extChips"></div>
+        </div>
+
+        <div class="section-title">法规文件 / 规格书</div>
+        <div class="field full">
+          <div class="dyn-list" id="specFilesList"></div>
+          <button type="button" class="btn sm" style="margin-top:8px" id="addSpecFile">＋ 添加文件链接</button>
+          <div class="hint">填写可公开访问的文件 URL(PDF 等)。如需真实文件上传,请开通云服务。</div>
+        </div>
+
+        <div class="section-title">进口商(可选)</div>
+        <div class="field"><label><input type="checkbox" name="importerVisible" /> 显示进口商区块</label></div>
+        <div class="field"></div>
+        <div class="field"><label>进口商名称</label><input name="importerName" /></div>
+        <div class="field"><label>进口商邮箱</label><input name="importerEmail" /></div>
+        <div class="field full"><label>进口商地址</label><input name="importerAddress" /></div>
+
+        <div class="section-title">其他</div>
+        <div class="field full"><label>页脚说明 Footer</label><input name="footer" /></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;justify-content:flex-end">
+        <button type="button" class="btn" id="editCancel">取消</button>
+        <button type="submit" class="btn primary">💾 保存产品</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 分享链接弹窗 -->
+<div class="modal-mask" id="shareMask">
+  <div class="modal">
+    <button class="btn sm close" id="shareClose">✕</button>
+    <h2>🔗 分享链接</h2>
+    <p style="color:var(--a-muted);line-height:1.6">链接内含全部产品数据,发给任何人打开即可看到相同内容,无需服务器。</p>
+    <div class="link-box"><input id="shareUrl" readonly /><button class="btn primary" id="copyUrl">复制</button></div>
+    <div class="qr-wrap"><div id="qrcode"></div><div style="color:var(--a-muted);font-size:12px;margin-top:8px">扫码查看</div></div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" id="openView">在新窗口打开预览</button>
+    </div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal-mask" id="settingsMask">
+  <div class="modal">
+    <button class="btn sm close" id="settingsClose">✕</button>
+    <h2>⚙ 站点设置</h2>
+    <form id="settingsForm">
+      <div class="form-grid">
+        <div class="field"><label>品牌名称</label><input name="brand" /></div>
+        <div class="field"><label>公司名(中文)</label><input name="companyName" /></div>
+        <div class="field full"><label>公司名(英文)</label><input name="companyNameEn" /></div>
+        <div class="field full"><label>Logo 图片 URL(留空用默认)</label><input name="logo" /></div>
+        <div class="field"><label>官网1 名称</label><input name="web1Label" /></div>
+        <div class="field"><label>官网1 域名</label><input name="web1Domain" /></div>
+        <div class="field full"><label>官网1 链接</label><input name="web1Url" /></div>
+        <div class="field"><label>官网2 名称</label><input name="web2Label" /></div>
+        <div class="field"><label>官网2 域名</label><input name="web2Domain" /></div>
+        <div class="field full"><label>官网2 链接</label><input name="web2Url" /></div>
+        <div class="field full"><label>默认页脚</label><input name="footer" /></div>
+        <div class="field full"><label>管理密码(留空不修改)</label><input name="pwd" type="password" /></div>
+      </div>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="btn" id="settingsCancel">取消</button>
+        <button type="submit" class="btn primary">保存设置</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json" style="display:none" />
+<div class="toast" id="toast"></div>
+
+<script src="js/shared.js"></script>
+<script src="js/qrcode.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

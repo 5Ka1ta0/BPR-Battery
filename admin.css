@@ -1,0 +1,98 @@
+/* 管理后台样式 */
+:root {
+  --a-bg: #f4f6fb;
+  --a-card: #fff;
+  --a-line: #e4e8f2;
+  --a-text: #1e2b53;
+  --a-muted: #6b78a0;
+  --a-primary: #5b6ede;
+  --a-primary-d: #465ad6;
+  --a-danger: #e05252;
+  --a-ok: #1a9d5c;
+  --a-shadow: 0 10px 30px rgba(72, 89, 164, 0.1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--a-bg); color: var(--a-text); font-size: 14px; }
+a { color: var(--a-primary); }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 28px; background: #fff; border-bottom: 1px solid var(--a-line); position: sticky; top: 0; z-index: 20; }
+.topbar h1 { margin: 0; font-size: 18px; letter-spacing: .02em; }
+.topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--a-primary-d); }
+.topbar .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg,#6274de,#8d86e8); }
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; }
+.card { background: var(--a-card); border: 1px solid var(--a-line); border-radius: 16px; box-shadow: var(--a-shadow); padding: 22px; margin-bottom: 20px; }
+.card h2 { margin: 0 0 16px; font-size: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border: 1px solid var(--a-line); border-radius: 9px; background: #fff; color: var(--a-text); font-size: 14px; font-weight: 600; cursor: pointer; transition: .15s; }
+.btn:hover { border-color: var(--a-primary); color: var(--a-primary); }
+.btn.primary { background: var(--a-primary); border-color: var(--a-primary); color: #fff; }
+.btn.primary:hover { background: var(--a-primary-d); }
+.btn.danger { color: var(--a-danger); }
+.btn.danger:hover { border-color: var(--a-danger); background: #fff5f5; }
+.btn.sm { padding: 6px 11px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 产品列表 */
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.search { flex: 1; min-width: 220px; max-width: 360px; padding: 10px 14px; border: 1px solid var(--a-line); border-radius: 9px; font-size: 14px; outline: none; }
+.search:focus { border-color: var(--a-primary); }
+table.products { width: 100%; border-collapse: collapse; }
+table.products th, table.products td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--a-line); vertical-align: middle; }
+table.products th { color: var(--a-muted); font-weight: 700; font-size: 13px; background: #fafbff; }
+table.products tr:last-child td { border-bottom: 0; }
+.code-pill { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #eef1ff; color: var(--a-primary-d); font-weight: 700; font-family: ui-monospace, monospace; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.empty { text-align: center; color: var(--a-muted); padding: 40px 0; }
+
+/* 表单 */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; }
+.form-grid .full { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 6px; color: var(--a-muted); font-weight: 600; font-size: 13px; }
+.field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--a-line); border-radius: 9px; font-size: 14px; outline: none; font-family: inherit; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--a-primary); }
+.field textarea { resize: vertical; min-height: 70px; }
+.field .hint { margin-top: 4px; color: var(--a-muted); font-size: 12px; }
+.section-title { grid-column: 1 / -1; margin: 10px 0 0; padding-top: 14px; border-top: 1px dashed var(--a-line); font-weight: 800; color: var(--a-primary-d); }
+.section-title:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+/* 动态行(成分/有害物质/文件) */
+.dyn-list { display: grid; gap: 8px; }
+.dyn-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+.dyn-row.three { grid-template-columns: 1fr 1fr 1fr auto; }
+.dyn-row input { padding: 9px 11px; border: 1px solid var(--a-line); border-radius: 8px; outline: none; font-size: 14px; }
+.dyn-row input:focus { border-color: var(--a-primary); }
+
+/* 标签多选(认证/灭火介质) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--a-line); border-radius: 999px; cursor: pointer; user-select: none; font-size: 13px; }
+.chip input { display: none; }
+.chip.selected { background: #eef1ff; border-color: var(--a-primary); color: var(--a-primary-d); font-weight: 700; }
+
+/* 登录 */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-card { width: 100%; max-width: 380px; }
+.login-card h1 { margin: 0 0 6px; text-align: center; font-size: 22px; }
+.login-card p.sub { margin: 0 0 22px; text-align: center; color: var(--a-muted); }
+.login-card .field { margin-bottom: 14px; }
+.login-hint { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: #f6f8ff; color: var(--a-muted); font-size: 12px; line-height: 1.6; }
+
+/* 弹窗 */
+.modal-mask { position: fixed; inset: 0; background: rgba(20,28,60,.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.modal-mask.show { display: flex; }
+.modal { width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+.modal h2 { margin: 0 0 14px; }
+.modal .close { float: right; }
+.link-box { display: flex; gap: 8px; margin: 10px 0; }
+.link-box input { flex: 1; padding: 10px 12px; border: 1px solid var(--a-line); border-radius: 8px; font-size: 13px; background: #fafbff; }
+.qr-wrap { text-align: center; padding: 14px 0; }
+.qr-wrap img { max-width: 220px; border: 1px solid var(--a-line); border-radius: 8px; }
+
+/* 提示 */
+.toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e2b53; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 600; opacity: 0; transition: .25s; z-index: 90; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .wrap { padding: 18px 14px 50px; }
+  .card { padding: 16px; }
+  table.products { font-size: 13px; }
+}
